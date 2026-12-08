@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe5ef">
+<title>İyi ki Doğdun! ♡</title>
+<style>
+  :root{
+    --pink:#f7a9c7; --deep:#d85d91; --pale:#fff0f6;
+    --cream:#fffaf7; --ink:#75485d; --shadow:rgba(190,91,133,.18);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; overflow-x:hidden; color:var(--ink);
+    font-family:"Trebuchet MS", "Segoe UI", sans-serif;
+    background:
+      radial-gradient(circle at 12% 18%, #fff 0 3px, transparent 4px),
+      radial-gradient(circle at 85% 12%, #fff 0 4px, transparent 5px),
+      linear-gradient(145deg,#ffeaf2,#ffd8e8 48%,#fff0f6);
+    background-size:75px 75px,110px 110px,auto;
+  }
+  .wrap{width:min(940px,92vw);margin:auto;padding:38px 0 56px;position:relative}
+  .top{text-align:center;margin:8px 0 25px}
+  .eyebrow{display:inline-block;background:#fff8fb;border:1px solid #ffd1e2;border-radius:999px;padding:8px 16px;font-size:.82rem;letter-spacing:.08em;color:var(--deep)}
+  h1{font-family:Georgia,serif;font-weight:700;color:#cf5d8c;font-size:clamp(2.5rem,7vw,4.8rem);line-height:1.04;margin:18px 0 10px;text-shadow:2px 3px 0 #fff}
+  .subtitle{font-size:1.05rem;color:#9c6680;margin:0}
+  .scene{position:relative;display:grid;place-items:center;min-height:190px;margin:12px 0 8px}
+  .kitty{
+    position:relative;width:142px;height:118px;background:#fffdfd;border-radius:48% 48% 43% 43%;
+    filter:drop-shadow(0 10px 10px rgba(183,91,132,.14));animation:bob 3s ease-in-out infinite;
+  }
+  .ear{position:absolute;top:-17px;width:48px;height:54px;background:#fffdfd;clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .ear:after{content:"";position:absolute;inset:13px 12px 5px;background:#f7b5ce;clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .ear.left{left:9px;transform:rotate(-17deg)} .ear.right{right:9px;transform:rotate(17deg)}
+  .eye{position:absolute;top:54px;width:7px;height:11px;border-radius:50%;background:#654454}
+  .eye.left{left:43px}.eye.right{right:43px}
+  .nose{position:absolute;top:68px;left:calc(50% - 5px);width:10px;height:7px;background:#ef91b5;clip-path:polygon(50% 100%,0 0,100% 0)}
+  .mouth{position:absolute;top:75px;left:calc(50% - 8px);width:16px;height:8px;border-bottom:2px solid #9b667d;border-radius:0 0 50% 50%}
+  .blush{position:absolute;top:70px;width:19px;height:9px;border-radius:50%;background:#ffc5d9;opacity:.85}
+  .blush.l{left:21px}.blush.r{right:21px}
+  .bow{position:absolute;top:-8px;left:56px;width:32px;height:20px}
+  .bow:before,.bow:after{content:"";position:absolute;width:17px;height:15px;background:#f08bb2;border:2px solid #fff;border-radius:80% 20% 80% 20%}
+  .bow:before{left:0;transform:rotate(25deg)}.bow:after{right:0;transform:scaleX(-1) rotate(25deg)}
+  .bow i{position:absolute;z-index:2;left:12px;top:6px;width:8px;height:8px;background:#d95f91;border:1px solid white;border-radius:50%}
+  .spark{position:absolute;color:#fff;font-size:25px;animation:twinkle 2s ease-in-out infinite}
+  .s1{left:calc(50% - 125px);top:20px}.s2{right:calc(50% - 130px);top:42px;animation-delay:.7s}.s3{left:calc(50% + 92px);bottom:4px;animation-delay:1.2s}
+  .note{
+    position:relative;background:rgba(255,252,250,.94);border:2px solid #ffd2e2;
+    border-radius:25px;padding:clamp(25px,5vw,48px);max-width:760px;margin:0 auto;
+    box-shadow:0 18px 45px var(--shadow), inset 0 0 0 7px #fff7fa;
+  }
+  .note:before{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:68px;height:14px;border-radius:4px;background:#f6a9c6;opacity:.55}
+  .tape{position:absolute;top:-11px;right:35px;transform:rotate(8deg);background:#f7bdd2;width:72px;height:23px;opacity:.7}
+  .note h2{text-align:center;font-family:Georgia,serif;color:#d65f91;font-size:clamp(1.55rem,4vw,2.15rem);margin:9px 0 22px}
+  .message{font-size:clamp(1rem,2.4vw,1.13rem);line-height:1.9;white-space:pre-line;text-align:left;margin:0;color:#765064}
+  .signature{text-align:center;color:#d65f91;font-family:Georgia,serif;font-size:1.2rem;margin:25px 0 0}
+  .footer{text-align:center;margin-top:24px;color:#a76c87;font-size:.9rem}
+  .surprise-wrap{text-align:center;margin:30px 0 8px}
+  .surprise-btn{display:inline-block;padding:14px 26px;border-radius:999px;background:linear-gradient(135deg,#f39abb,#dc6f9e);color:white;text-decoration:none;font-weight:700;letter-spacing:.02em;box-shadow:0 9px 20px rgba(216,93,145,.25);border:2px solid #fff;transition:transform .2s,box-shadow .2s}
+  .surprise-btn:hover{transform:translateY(-3px);box-shadow:0 13px 24px rgba(216,93,145,.32)}
+  .paw{position:fixed;opacity:.18;font-size:27px;pointer-events:none;animation:drift 12s linear infinite}
+  .rose{position:fixed;opacity:.48;font-size:25px;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(190,91,133,.12));animation:drift 14s ease-in-out infinite}
+  .r1{left:4%;top:42%;transform:rotate(-15deg)}.r2{right:4%;top:67%;animation-delay:4s}.r3{right:13%;top:12%;font-size:20px;animation-delay:7s}
+  .p1{left:5%;top:70%;}.p2{right:7%;top:30%;animation-delay:3s}.p3{left:13%;top:15%;animation-delay:6s}
+  .heart{position:fixed;bottom:-30px;pointer-events:none;animation:floatUp 6s linear forwards;z-index:5}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+  @keyframes twinkle{0%,100%{transform:scale(.8);opacity:.55}50%{transform:scale(1.25);opacity:1}}
+  @keyframes drift{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(12deg) translateY(-18px)}}
+  @keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+  @media(max-width:560px){.wrap{padding-top:25px}.scene{min-height:160px}.kitty{transform:scale(.88)}.message{line-height:1.8}.note{padding:30px 23px}}
+</style>
+</head>
+<body>
+  <span class="paw p1">🐾</span><span class="paw p2">🐾</span><span class="paw p3">🐾</span>
+  <span class="rose r1">🌹</span><span class="rose r2">🌹</span><span class="rose r3">🌹</span>
+  <main class="wrap">
+    <header class="top">
+      
+      <h1>İyi ki doğdun!</h1>
+      <p class="subtitle">Bugün dünyanın en güzel dostunun doğum günü</p>
+    </header>
+
+    <div class="scene" aria-label="Pembe fiyonklu sevimli beyaz kedi">
+      <span class="spark s1">✧</span><span class="spark s2">♡</span><span class="spark s3">✦</span>
+      <div class="kitty">
+        <div class="ear left"></div><div class="ear right"></div>
+        <div class="bow"><i></i></div>
+        <span class="eye left"></span><span class="eye right"></span>
+        <span class="nose"></span><span class="mouth"></span>
+        <span class="blush l"></span><span class="blush r"></span>
+      </div>
+    </div>
+
+    <section class="note">
+      <div class="tape"></div>
+      <h2>İyi ki Doğdun Çiğdem 💌</h2>
+      <p class="message">Kötü günler geçirsem de seninle tanıştığım günden beri hayatımda hep güzel bir şey olarak sen vardın. Seninle kendimi buldum resmen. Benim tek sığınağım, tek arkadaşım, tek sırdaşım, tek dostum oldun. Bu durum da beni sana iyice bağladı.
+
+Her ihtiyaç duyduğumda sen oradaydın. En kötü zamanlarımda da en güzel zamanlarımda da hep sen vardın...
+
+İyi ki tanımışım seni, eşşek! İyi ki benim en yakın arkadaşım olmuşsun. Seni çok seviyorum. İyi ki doğmuşsun da Allah seni karşıma çıkarmış.
+
+Doğum günün kutlu olsun, bir tanecik kekocanımm!</p>
+      <div class="surprise-wrap">
+        <a class="surprise-btn" href="https://www.youtube.com/watch?v=ko4_iiKioRA" target="_blank" rel="noopener noreferrer" aria-label="Sürprizi aç">Buraya tıkla 💗🌹</a>
+      </div>
+      
+    </section>
+    
+  </main>
+<script>
+  const hearts = ["♡","💗","💕","🐾","✿","🌹","🌹"];
+  function makeHeart(){
+    const el=document.createElement("span");
+    el.className="heart";
+    el.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+    el.style.left=Math.random()*100+"vw";
+    el.style.fontSize=(15+Math.random()*17)+"px";
+    el.style.animationDuration=(5+Math.random()*4)+"s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),9500);
+  }
+  setInterval(makeHeart,850);
+</script>
+</body>
+</html>
